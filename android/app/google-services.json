@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "29029729733",
+    "project_id": "sedia-kelompok11c",
+    "storage_bucket": "sedia-kelompok11c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:29029729733:android:8251023506549d60faf7ac",
+        "android_client_info": {
+          "package_name": "id.kelompok11c.sedia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "29029729733-hklg8gcmfki29kone2dk4hce9qululsm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "id.kelompok11c.sedia",
+            "certificate_hash": "c01b571321f83c14f2c3a739bee60585326481eb"
+          }
+        },
+        {
+          "client_id": "29029729733-jftuo49be2tda2uq49emdhec8r3bh40b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "id.kelompok11c.sedia",
+            "certificate_hash": "b595766fea755b4b44689c5204f9f59b6bc66b27"
+          }
+        },
+        {
+          "client_id": "29029729733-67uhl5e6c1es5fkeeu6aufv6q5b0sn78.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBU-89AyLpO-cYimn4-6RTXHx4v_NMzfQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "29029729733-67uhl5e6c1es5fkeeu6aufv6q5b0sn78.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

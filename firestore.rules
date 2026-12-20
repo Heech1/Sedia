@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Setiap pengguna hanya boleh membaca dan menulis data tokonya sendiri:
+// users/{uid} (profil) dan users/{uid}/{categories|products|movements}/{id}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /{collection}/{docId} {
+        allow read, write: if request.auth != null
+          && request.auth.uid == uid
+          && collection in ['categories', 'products', 'movements'];
+      }
+    }
+
+    // Selain itu ditolak.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

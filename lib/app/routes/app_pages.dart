@@ -1,0 +1,55 @@
+import 'package:get/get.dart';
+
+import '../modules/about/views/about_view.dart';
+import '../modules/auth/bindings/auth_bindings.dart';
+import '../modules/auth/views/forgot_password_view.dart';
+import '../modules/auth/views/login_view.dart';
+import '../modules/auth/views/register_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/views/home_view.dart';
+import '../modules/onboarding/bindings/onboarding_binding.dart';
+import '../modules/onboarding/views/onboarding_view.dart';
+import '../modules/profile/bindings/profile_bindings.dart';
+import '../modules/profile/views/edit_profile_view.dart';
+import '../modules/splash/bindings/splash_binding.dart';
+import '../modules/splash/views/splash_view.dart';
+import 'app_routes.dart';
+
+/// Daftar halaman: setiap route punya view + binding sendiri, sehingga
+/// controller dibuat saat halaman dibuka dan dibuang saat ditutup.
+abstract final class AppPages {
+  static final List<GetPage<dynamic>> pages = [
+    GetPage(
+      name: Routes.splash,
+      page: () => const SplashView(),
+      binding: SplashBinding(),
+      transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: Routes.onboarding,
+      page: () => const OnboardingView(),
+      binding: OnboardingBinding(),
+      transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: Routes.login,
+      page: () => const LoginView(),
+      binding: LoginBinding(),
+      transition: Transition.fadeIn,
+    ),
+    GetPage(name: Routes.register, page: () => const RegisterView(), binding: RegisterBinding()),
+    GetPage(
+      name: Routes.forgotPassword,
+      page: () => const ForgotPasswordView(),
+      binding: ForgotPasswordBinding(),
+    ),
+    GetPage(
+      name: Routes.home,
+      page: () => const HomeView(),
+      binding: HomeBinding(),
+      transition: Transition.fadeIn,
+    ),
+    GetPage(name: Routes.editProfile, page: () => const EditProfileView(), binding: EditProfileBinding()),
+    GetPage(name: Routes.about, page: () => const AboutView()),
+  ];
+}
