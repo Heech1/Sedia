@@ -12,6 +12,12 @@ Proyek Tugas Akhir mata kuliah Pemrograman Sistem Mobile, Kelompok 11 Kelas C.
 | Muhammad Alfathan Ramadhan | 3337240009 |
 | Abdulrouf Fitrah | 3337240024 |
 
+## Unduh aplikasi
+
+**[Unduh APK Sedia (Android 7.0+)](https://github.com/Heech1/Sedia/releases/latest/download/Sedia.apk)**, atau lihat semua versi di halaman [Releases](https://github.com/Heech1/Sedia/releases).
+
+Setelah diunduh, buka file APK lalu izinkan "Instal dari sumber tidak dikenal" bila diminta.
+
 ## Fitur
 
 - **Akun toko**: daftar, masuk, dan lupa kata sandi (Firebase Auth). Sesi tetap tersimpan setelah aplikasi ditutup.
@@ -97,17 +103,14 @@ flutter build apk --release
 
 Hasil build ada di `build/app/outputs/flutter-apk/app-release.apk`.
 
-### Kunci rilis (wajib untuk login Google)
+### Kunci rilis
 
-APK rilis ditandatangani dengan kunci `android/app/sedia-release.jks` yang kata sandinya ada di
-`android/key.properties`. Sidik jari kunci ini terdaftar di Firebase, sehingga login Google berfungsi
-di HP siapa pun yang memasang APK tersebut.
+APK di halaman Releases ditandatangani dengan kunci rilis milik tim. Sidik jari kunci itu terdaftar
+di Firebase, jadi semua fitur, termasuk **Masuk dengan Google**, berfungsi di HP mana pun.
 
-- Kedua file itu **tidak di-commit** (sudah di `.gitignore`). Minta salinannya ke Putra lewat chat
-  pribadi, lalu letakkan di lokasi yang sama.
-- Tanpa kedua file itu, build tetap berhasil memakai kunci debug, tetapi login Google akan gagal.
-- Jangan sampai kunci ini hilang: APK yang ditandatangani kunci lain tidak bisa memperbarui aplikasi
-  yang sudah terpasang.
+Kunci rilis (`android/key.properties` dan `android/app/sedia-release.jks`) sengaja tidak disertakan
+di repositori. Build dari kode sumber tetap berhasil dengan kunci debug dan semua fitur berjalan,
+kecuali Masuk dengan Google. Gunakan daftar/masuk dengan email, atau pasang APK dari Releases.
 
 ## Penggunaan AI
 

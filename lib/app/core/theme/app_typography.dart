@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Skala tipografi Sedia (lihat DESIGN.md §3). Font: Plus Jakarta Sans.
+/// Skala tipografi Sedia. Font: Plus Jakarta Sans.
 abstract final class AppTypography {
   static const String fontFamily = 'PlusJakartaSans';
 

@@ -4,7 +4,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 
-/// Chip filter/pilihan berbentuk pil (DESIGN.md §6.13).
+/// Chip filter/pilihan berbentuk pil.
 class AppChip extends StatelessWidget {
   const AppChip({
     required this.label,

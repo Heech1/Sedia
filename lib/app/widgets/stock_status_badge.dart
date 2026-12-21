@@ -25,7 +25,7 @@ extension StockStatusColors on StockStatus {
   };
 }
 
-/// Pil kecil "Aman / Menipis / Habis" (DESIGN.md §6.7).
+/// Pil kecil "Aman / Menipis / Habis".
 class StockStatusBadge extends StatelessWidget {
   const StockStatusBadge({required this.status, super.key});
 

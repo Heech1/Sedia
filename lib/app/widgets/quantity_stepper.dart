@@ -7,7 +7,7 @@ import '../core/theme/app_typography.dart';
 import '../core/utils/formatters.dart';
 import '../core/utils/input_formatters.dart';
 
-/// Input jumlah dengan tombol − dan + (DESIGN.md §6.14).
+/// Input jumlah dengan tombol − dan +.
 ///
 /// Angka tetap bisa diketik langsung (mendukung desimal untuk kg/liter).
 class QuantityStepper extends StatelessWidget {

@@ -12,8 +12,7 @@ class AppNavItem {
   final String label;
 }
 
-/// Navigasi pil melayang: item aktif melebar menjadi pil biru berlabel
-/// (DESIGN.md §6.9).
+/// Navigasi pil melayang: item aktif melebar menjadi pil biru berlabel.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({required this.items, required this.currentIndex, required this.onTap, super.key});
 

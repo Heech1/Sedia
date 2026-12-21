@@ -6,7 +6,7 @@ import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 import 'app_button.dart';
 
-/// Kerangka bersama untuk keadaan kosong & gagal (DESIGN.md §7).
+/// Kerangka bersama untuk keadaan kosong & gagal.
 class _StateView extends StatelessWidget {
   const _StateView({
     required this.icon,

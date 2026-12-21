@@ -4,7 +4,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 
-/// Gauge bergaris vertikal tipis dengan gradien (DESIGN.md §6.5).
+/// Gauge bergaris vertikal tipis dengan gradien.
 ///
 /// [value] 0..1. Bagian terisi diwarnai [colors] dari kiri ke kanan.
 class SegmentedGauge extends StatelessWidget {

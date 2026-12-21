@@ -37,7 +37,7 @@ class PageHeader extends StatelessWidget {
   }
 }
 
-/// Muncul perlahan dari bawah, bertahap sesuai [index] (DESIGN.md §8).
+/// Muncul perlahan dari bawah, bertahap sesuai [index].
 class FadeInSlide extends StatefulWidget {
   const FadeInSlide({required this.child, this.index = 0, super.key});
 

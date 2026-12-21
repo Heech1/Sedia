@@ -15,7 +15,7 @@ class BarGroup {
   final double secondary;
 }
 
-/// Grafik batang berkelompok bergaya referensi (DESIGN.md §6.4):
+/// Grafik batang berkelompok:
 /// batang biru solid + batang abu berpola arsir, tooltip gelap saat diketuk,
 /// animasi tumbuh dari bawah. Digambar sendiri dengan [CustomPainter].
 class AppBarChart extends StatefulWidget {

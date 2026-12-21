@@ -30,7 +30,7 @@ extension MovementTypeStyle on MovementType {
   };
 }
 
-/// Baris riwayat mutasi (DESIGN.md §6.8).
+/// Baris riwayat mutasi.
 class MovementTile extends StatelessWidget {
   const MovementTile({required this.movement, this.onTap, this.showProduct = true, super.key});
 

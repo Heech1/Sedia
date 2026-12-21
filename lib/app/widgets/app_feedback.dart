@@ -8,7 +8,7 @@ import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 import 'app_button.dart';
 
-/// Snackbar seragam: gelap, melayang di atas navigasi (DESIGN.md §6.15).
+/// Snackbar seragam: gelap, melayang di atas navigasi.
 abstract final class AppSnackbar {
   static void success(String message) {
     HapticFeedback.lightImpact();

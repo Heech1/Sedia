@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Skala jarak kelipatan 4 (DESIGN.md §4).
+/// Skala jarak kelipatan 4.
 abstract final class AppSpacing {
   static const double xxs = 4;
   static const double xs = 8;
@@ -18,7 +18,7 @@ abstract final class AppSpacing {
   static const double bottomNavClearance = 104;
 }
 
-/// Radius sudut (DESIGN.md §4).
+/// Radius sudut.
 abstract final class AppRadius {
   static const double sm = 10;
   static const double md = 14;
@@ -35,7 +35,7 @@ abstract final class AppRadius {
   static const BorderRadius fullAll = BorderRadius.all(Radius.circular(full));
 }
 
-/// Bayangan lembut ala referensi desain (DESIGN.md §4).
+/// Bayangan lembut untuk kartu.
 abstract final class AppShadows {
   static const List<BoxShadow> card = [
     BoxShadow(color: Color(0x0A101828), blurRadius: 24, offset: Offset(0, 4)),
@@ -47,7 +47,7 @@ abstract final class AppShadows {
   ];
 }
 
-/// Durasi animasi standar (DESIGN.md §8).
+/// Durasi animasi standar.
 abstract final class AppDurations {
   static const Duration fast = Duration(milliseconds: 100);
   static const Duration short = Duration(milliseconds: 200);

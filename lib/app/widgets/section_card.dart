@@ -7,7 +7,7 @@ import '../core/theme/app_typography.dart';
 import 'app_card.dart';
 import 'circle_icon_button.dart';
 
-/// Kartu berjudul dengan tombol panah "lihat semua" (DESIGN.md §6.2).
+/// Kartu berjudul dengan tombol panah "lihat semua".
 class SectionCard extends StatelessWidget {
   const SectionCard({
     required this.title,

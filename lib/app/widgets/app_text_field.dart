@@ -41,7 +41,7 @@ InputDecoration appInputDecoration({
   );
 }
 
-/// Field teks berlabel (DESIGN.md §6.12). [isPassword] menambahkan tombol
+/// Field teks berlabel. [isPassword] menambahkan tombol
 /// tampilkan/sembunyikan kata sandi.
 class AppTextField extends StatefulWidget {
   const AppTextField({

@@ -7,7 +7,7 @@ import 'pressable_scale.dart';
 
 enum AppButtonVariant { primary, secondary, tonal, danger, text }
 
-/// Tombol standar Sedia (DESIGN.md §6.11). Saat [isLoading], tombol
+/// Tombol standar Sedia. Saat [isLoading], tombol
 /// menampilkan spinner dan tidak bisa ditekan dua kali.
 class AppButton extends StatelessWidget {
   const AppButton({

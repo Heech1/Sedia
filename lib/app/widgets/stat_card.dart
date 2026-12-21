@@ -7,7 +7,7 @@ import '../core/theme/app_typography.dart';
 import 'app_card.dart';
 import 'count_up_text.dart';
 
-/// Kartu angka ringkasan: label kecil, angka besar, dan tren (DESIGN.md §6.3).
+/// Kartu angka ringkasan: label kecil, angka besar, dan tren.
 class StatCard extends StatelessWidget {
   const StatCard({
     required this.label,

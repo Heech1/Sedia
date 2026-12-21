@@ -8,7 +8,7 @@ import '../data/models/product_category.dart';
 import 'product_thumb.dart';
 import 'stock_status_badge.dart';
 
-/// Baris barang dalam daftar (DESIGN.md §6.6).
+/// Baris barang dalam daftar.
 class ProductTile extends StatelessWidget {
   const ProductTile({required this.product, this.category, this.onTap, this.trailing, super.key});
 

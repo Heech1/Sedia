@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Seluruh warna aplikasi Sedia (lihat DESIGN.md §2).
+/// Seluruh warna aplikasi Sedia.
 ///
 /// Widget tidak boleh menulis kode warna langsung; selalu ambil dari sini.
 abstract final class AppColors {

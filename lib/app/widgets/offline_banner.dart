@@ -7,7 +7,7 @@ import '../core/theme/app_spacing.dart';
 import '../core/theme/app_typography.dart';
 import '../services/connectivity_service.dart';
 
-/// Banner tipis yang muncul otomatis saat perangkat offline (DESIGN.md §7).
+/// Banner tipis yang muncul otomatis saat perangkat offline.
 class OfflineBanner extends StatelessWidget {
   const OfflineBanner({super.key});
 

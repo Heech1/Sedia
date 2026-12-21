@@ -4,7 +4,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import 'pressable_scale.dart';
 
-/// Kartu putih membulat dengan bayangan lembut (DESIGN.md §6.1).
+/// Kartu putih membulat dengan bayangan lembut.
 ///
 /// [AppCard.muted] dipakai sebagai wadah kartu bertingkat.
 class AppCard extends StatelessWidget {
