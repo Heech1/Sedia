@@ -16,9 +16,9 @@ Aplikasi Android untuk mencatat stok toko sembako. Proyek Tugas Akhir mata kulia
 - [x] Firebase: daftar, masuk, lupa kata sandi, masuk dengan Google, sesi tersimpan
 - [x] Database lokal SQLite per akun, splash, onboarding, profil toko
 - [x] Kategori barang: tambah, ubah, hapus, ikon dan warna, kategori bawaan
-- [ ] Barang: daftar, pencarian, filter, detail, tambah/ubah/hapus, foto
-- [ ] Catat stok masuk, keluar, dan koreksi beserta alasan, riwayat stok
-- [ ] Scan barcode dengan kamera
+- [x] Barang: daftar, pencarian, filter, detail, tambah/ubah/hapus, foto
+- [x] Catat stok masuk, keluar, dan koreksi beserta alasan, riwayat stok
+- [x] Scan barcode dengan kamera
 - [ ] Beranda (ringkasan dan grafik), laporan omzet dan untung, ekspor CSV
 - [ ] Daftar kulakan ke WhatsApp, notifikasi stok menipis dan pengingat harian
 - [ ] Sinkronisasi offline-first ke Cloud Firestore

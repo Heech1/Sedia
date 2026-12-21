@@ -29,13 +29,16 @@ class DashboardView extends GetView<DashboardController> {
               title: controller.profile.value?.storeName ?? 'Tokoku',
             ),
           ),
-          const Padding(
+          Padding(
             padding: AppSpacing.screen,
             child: AppCard(
               child: EmptyState(
                 icon: LucideIcons.layoutDashboard,
                 title: 'Ringkasan toko segera hadir',
-                message: 'Fitur pencatatan barang dan stok sedang dikembangkan. Sementara ini kamu bisa mengatur profil toko.',
+                message: 'Ringkasan stok, grafik barang masuk dan keluar, serta daftar kulakan akan tampil di sini.',
+                actionLabel: 'Catat stok',
+                actionIcon: LucideIcons.arrowDownUp,
+                onAction: controller.recordMovement,
               ),
             ),
           ),

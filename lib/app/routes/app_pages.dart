@@ -9,10 +9,17 @@ import '../modules/categories/bindings/categories_binding.dart';
 import '../modules/categories/views/categories_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/movements/bindings/movement_form_binding.dart';
+import '../modules/movements/views/movement_form_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
 import '../modules/onboarding/views/onboarding_view.dart';
+import '../modules/products/bindings/product_bindings.dart';
+import '../modules/products/views/product_detail_view.dart';
+import '../modules/products/views/product_form_view.dart';
 import '../modules/profile/bindings/profile_bindings.dart';
 import '../modules/profile/views/edit_profile_view.dart';
+import '../modules/scanner/bindings/scanner_binding.dart';
+import '../modules/scanner/views/scanner_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
 import 'app_routes.dart';
@@ -50,6 +57,32 @@ abstract final class AppPages {
       page: () => const HomeView(),
       binding: HomeBinding(),
       transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: Routes.productDetail,
+      page: () => const ProductDetailView(),
+      binding: ProductDetailBinding(),
+    ),
+    GetPage(
+      name: Routes.productForm,
+      page: () => const ProductFormView(),
+      binding: ProductFormBinding(),
+      transition: Transition.downToUp,
+      fullscreenDialog: true,
+    ),
+    GetPage(
+      name: Routes.scanner,
+      page: () => const ScannerView(),
+      binding: ScannerBinding(),
+      transition: Transition.downToUp,
+      fullscreenDialog: true,
+    ),
+    GetPage(
+      name: Routes.movementForm,
+      page: () => const MovementFormView(),
+      binding: MovementFormBinding(),
+      transition: Transition.downToUp,
+      fullscreenDialog: true,
     ),
     GetPage(name: Routes.categories, page: () => const CategoriesView(), binding: CategoriesBinding()),
     GetPage(name: Routes.editProfile, page: () => const EditProfileView(), binding: EditProfileBinding()),
