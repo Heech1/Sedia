@@ -6,6 +6,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/formatters.dart';
 import '../../../widgets/app_card.dart';
 import '../../../widgets/page_header.dart';
 import '../controllers/profile_controller.dart';
@@ -28,8 +29,10 @@ class ProfileView extends GetView<ProfileController> {
               children: [
                 FadeInSlide(child: _ProfileCard(controller: controller)),
                 const SizedBox(height: AppSpacing.sm),
+                FadeInSlide(index: 1, child: _SyncCard(controller: controller)),
+                const SizedBox(height: AppSpacing.sm),
                 FadeInSlide(
-                  index: 1,
+                  index: 2,
                   child: MenuGroup(
                     children: [
                       MenuTile(
@@ -37,12 +40,27 @@ class ProfileView extends GetView<ProfileController> {
                         title: 'Kategori barang',
                         onTap: controller.openCategories,
                       ),
+                      MenuTile(
+                        icon: LucideIcons.chartColumn,
+                        title: 'Laporan & ekspor',
+                        onTap: controller.openReports,
+                      ),
+                      MenuTile(
+                        icon: LucideIcons.shoppingCart,
+                        title: 'Daftar kulakan',
+                        onTap: controller.openRestock,
+                      ),
+                      MenuTile(
+                        icon: LucideIcons.bellRing,
+                        title: 'Notifikasi',
+                        onTap: controller.openNotificationSettings,
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 FadeInSlide(
-                  index: 2,
+                  index: 3,
                   child: MenuGroup(
                     children: [
                       MenuTile(
@@ -127,6 +145,75 @@ class _ProfileCard extends StatelessWidget {
               decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.16), shape: BoxShape.circle),
               child: const Icon(LucideIcons.pencil, size: 16, color: Colors.white),
             ),
+          ],
+        ),
+      );
+    });
+  }
+}
+
+class _SyncCard extends StatelessWidget {
+  const _SyncCard({required this.controller});
+
+  final ProfileController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final online = controller.isOnline.value;
+      final syncing = controller.isSyncing.value;
+      final pending = controller.pendingCount.value;
+      final last = controller.lastSyncedAt.value;
+
+      final (IconData icon, Color color, Color soft, String title) = switch ((online, pending)) {
+        (false, _) => (LucideIcons.cloudOff, AppColors.neutral, AppColors.neutralSoft, 'Mode offline'),
+        (true, > 0) => (
+          LucideIcons.cloud,
+          AppColors.warning,
+          AppColors.warningSoft,
+          '$pending perubahan menunggu',
+        ),
+        _ => (LucideIcons.cloud, AppColors.success, AppColors.successSoft, 'Semua data tersinkron'),
+      };
+
+      return AppCard(
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(color: soft, borderRadius: AppRadius.mdAll),
+              child: Icon(icon, color: color, size: 22),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTypography.bodyStrong),
+                  Text(
+                    // Saat offline, jumlah perubahan yang tertunda lebih penting.
+                    !online && pending > 0
+                        ? '$pending perubahan menunggu dikirim'
+                        : last == null
+                        ? 'Belum pernah sinkron'
+                        : 'Terakhir ${Formatters.dayHeader(last).toLowerCase()}, ${Formatters.time(last)}',
+                    style: AppTypography.caption,
+                  ),
+                ],
+              ),
+            ),
+            if (syncing)
+              const Padding(
+                padding: EdgeInsets.all(AppSpacing.xs),
+                child: SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+              )
+            else
+              IconButton(
+                tooltip: 'Sinkronkan sekarang',
+                onPressed: controller.syncNow,
+                icon: const Icon(LucideIcons.refreshCw, size: 20, color: AppColors.primary),
+              ),
           ],
         ),
       );

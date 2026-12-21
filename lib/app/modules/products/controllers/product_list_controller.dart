@@ -8,6 +8,7 @@ import '../../../data/models/enums.dart';
 import '../../../data/models/product.dart';
 import '../../../data/repositories/product_repository.dart';
 import '../../../routes/app_routes.dart';
+import '../../../services/sync_service.dart';
 import '../../shared/auto_reload_mixin.dart';
 import '../../shared/category_lookup_mixin.dart';
 import '../../scanner/scanner_launcher.dart';
@@ -52,9 +53,10 @@ class ProductFilter {
 /// Daftar barang dengan pencarian, filter kategori/status, dan urutan.
 class ProductListController extends GetxController
     with StateMixin<List<Product>>, CategoryLookupMixin, AutoReloadMixin {
-  ProductListController(this._products);
+  ProductListController(this._products, this._sync);
 
   final ProductRepository _products;
+  final SyncService _sync;
 
   final TextEditingController searchController = TextEditingController();
   final Debouncer _searchDebouncer = Debouncer(AppConstants.searchDebounce);
@@ -147,7 +149,10 @@ class ProductListController extends GetxController
     load();
   }
 
-  Future<void> refreshData() => load();
+  Future<void> refreshData() async {
+    await _sync.syncNow();
+    await load();
+  }
 
   void openDetail(Product product) => Get.toNamed<void>(Routes.productDetail, arguments: product.id);
 

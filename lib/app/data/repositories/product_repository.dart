@@ -64,6 +64,8 @@ class ProductRepository {
 
   Future<Product?> getByBarcode(String barcode) => _products.findByBarcode(barcode);
 
+  Future<List<Product>> getNeedingRestock({int? limit}) => _products.getNeedingRestock(limit: limit);
+
   /// Buat barang baru. Bila [initialStock] > 0, dicatat sebagai mutasi
   /// "Stok awal" dalam transaksi yang sama.
   Future<Product> create(ProductInput input, {required double initialStock}) async {

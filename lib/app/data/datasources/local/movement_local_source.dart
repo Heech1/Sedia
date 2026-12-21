@@ -1,11 +1,12 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../models/enums.dart';
+import '../../models/report_models.dart';
 import '../../models/stock_movement.dart';
 import 'app_database.dart';
 import 'syncable_local_source.dart';
 
-/// Akses tabel `movements` di SQLite.
+/// Akses tabel `movements` di SQLite, termasuk query agregat untuk laporan.
 class MovementLocalSource extends SyncableLocalSource<StockMovement> {
   MovementLocalSource(super.database);
 
@@ -77,6 +78,75 @@ class MovementLocalSource extends SyncableLocalSource<StockMovement> {
       limit: limit,
     );
     return rows.map(fromDb).toList();
+  }
+
+  /// Total masuk & keluar per hari sejak [from]. Hari tanpa mutasi bernilai 0.
+  Future<List<DailyFlow>> dailyFlow({required DateTime from, required int days}) async {
+    final rows = await db.rawQuery(
+      '''
+      SELECT created_at, stock_before, stock_after FROM $table
+      WHERE created_at >= ? AND type != ? AND is_deleted = 0
+      ''',
+      [from.millisecondsSinceEpoch, MovementType.initial.value],
+    );
+    final inByDay = List<double>.filled(days, 0);
+    final outByDay = List<double>.filled(days, 0);
+    for (final row in rows) {
+      final date = DateTime.fromMillisecondsSinceEpoch(row['created_at']! as int);
+      final index = DateTime(date.year, date.month, date.day).difference(from).inDays;
+      if (index < 0 || index >= days) continue;
+      final delta = (row['stock_after']! as num) - (row['stock_before']! as num);
+      if (delta >= 0) {
+        inByDay[index] += delta;
+      } else {
+        outByDay[index] += -delta;
+      }
+    }
+    return List.generate(
+      days,
+      (i) => DailyFlow(
+        date: from.add(Duration(days: i)),
+        inQty: inByDay[i],
+        outQty: outByDay[i],
+      ),
+    );
+  }
+
+  /// Barang paling laku sejak [from]: jumlah terjual dikurangi retur
+  /// pelanggan, sejalan dengan perhitungan omzet.
+  Future<List<TopProduct>> topSold({required DateTime from, int limit = 5}) async {
+    final rows = await db.rawQuery(
+      '''
+      SELECT product_id, product_name, unit,
+        SUM(CASE WHEN reason = ? THEN quantity ELSE -quantity END) AS total
+      FROM $table
+      WHERE created_at >= ? AND is_deleted = 0
+        AND ((type = ? AND reason = ?) OR (type = ? AND reason = ?))
+      GROUP BY product_id
+      HAVING total > 0
+      ORDER BY total DESC
+      LIMIT ?
+      ''',
+      [
+        MovementReason.sold.value,
+        from.millisecondsSinceEpoch,
+        MovementType.stockOut.value,
+        MovementReason.sold.value,
+        MovementType.stockIn.value,
+        MovementReason.customerReturn.value,
+        limit,
+      ],
+    );
+    return rows
+        .map(
+          (row) => TopProduct(
+            productId: row['product_id']! as String,
+            name: row['product_name']! as String,
+            unit: row['unit'] as String? ?? 'pcs',
+            quantity: (row['total']! as num).toDouble(),
+          ),
+        )
+        .toList();
   }
 
   /// Jumlah catatan riwayat (yang belum dihapus) milik satu barang.

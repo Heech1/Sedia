@@ -10,7 +10,10 @@ import '../data/datasources/local/app_database.dart';
 import '../data/datasources/remote/firestore_remote_source.dart';
 import '../data/models/user_profile.dart';
 import '../data/repositories/category_repository.dart';
+import 'notification_service.dart';
 import 'preferences_service.dart';
+import 'stock_alert_service.dart';
+import 'sync_service.dart';
 
 /// Hasil percobaan masuk dengan Google.
 enum GoogleSignInOutcome {
@@ -26,25 +29,35 @@ enum GoogleSignInOutcome {
 
 /// Mengelola akun (Firebase Auth) dan sesi pengguna.
 ///
-/// Sesi = database lokal milik akun tersebut terbuka. Firebase Auth
-/// menyimpan login di perangkat, sehingga sesi otomatis dipulihkan saat aplikasi dibuka lagi.
+/// Sesi = database lokal akun tersebut terbuka + sinkronisasi + peringatan
+/// stok berjalan. Firebase Auth menyimpan login di perangkat, sehingga
+/// sesi otomatis dipulihkan saat aplikasi dibuka lagi.
 class AuthService extends GetxService {
   AuthService({
     required FirebaseAuth auth,
     required FirestoreRemoteSource remote,
     required PreferencesService preferences,
     required AppDatabase database,
+    required SyncService sync,
+    required StockAlertService stockAlert,
+    required NotificationService notifications,
     required CategoryRepository categories,
   }) : _auth = auth,
        _remote = remote,
        _prefs = preferences,
        _database = database,
+       _sync = sync,
+       _stockAlert = stockAlert,
+       _notifications = notifications,
        _categories = categories;
 
   final FirebaseAuth _auth;
   final FirestoreRemoteSource _remote;
   final PreferencesService _prefs;
   final AppDatabase _database;
+  final SyncService _sync;
+  final StockAlertService _stockAlert;
+  final NotificationService _notifications;
   final CategoryRepository _categories;
 
   final Rxn<UserProfile> profile = Rxn<UserProfile>();
@@ -78,7 +91,7 @@ class AuthService extends GetxService {
       );
       await _remote.saveProfile(newProfile);
       await _setProfile(newProfile);
-      await _startSession(user.uid);
+      await _startSession(user.uid, waitForSync: true);
     } catch (error) {
       throw AppException.from(error);
     }
@@ -92,7 +105,8 @@ class AuthService extends GetxService {
       final user = credential.user!;
       final remoteProfile = await _remote.fetchProfile(user.uid);
       await _setProfile(remoteProfile ?? _fallbackProfile(user));
-      await _startSession(user.uid);
+      // Perangkat baru: tunggu data dari server sebelum mengisi kategori bawaan.
+      await _startSession(user.uid, waitForSync: true);
     } catch (error) {
       throw AppException.from(error);
     }
@@ -129,7 +143,7 @@ class AuthService extends GetxService {
         outcome = GoogleSignInOutcome.created;
       }
       await _setProfile(userProfile);
-      await _startSession(user.uid);
+      await _startSession(user.uid, waitForSync: true);
       return outcome;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return GoogleSignInOutcome.cancelled;
@@ -154,7 +168,7 @@ class AuthService extends GetxService {
     if (user == null) return;
     final cached = _prefs.cachedProfile;
     profile.value = (cached != null && cached.uid == user.uid) ? cached : _fallbackProfile(user);
-    await _startSession(user.uid);
+    await _startSession(user.uid, waitForSync: false);
     unawaited(_refreshProfileInBackground(user.uid));
   }
 
@@ -180,6 +194,9 @@ class AuthService extends GetxService {
   }
 
   Future<void> logout() async {
+    await _sync.stop();
+    await _stockAlert.stop();
+    await _notifications.cancelAll();
     await _database.close();
     await _prefs.clearProfile();
     await _auth.signOut();
@@ -192,10 +209,17 @@ class AuthService extends GetxService {
     profile.value = null;
   }
 
-  Future<void> _startSession(String uid) async {
+  Future<void> _startSession(String uid, {required bool waitForSync}) async {
     await _database.open(uid);
-    // Akun baru: isi kategori bawaan agar langsung bisa dipakai.
+    final sync = _sync.start(uid);
+    if (waitForSync) {
+      await sync;
+    } else {
+      unawaited(sync);
+    }
+    // Akun baru, atau perangkat baru yang tarikan datanya kosong.
     await _categories.seedDefaultsIfEmpty();
+    await _stockAlert.start();
   }
 
   Future<void> _setProfile(UserProfile value) async {

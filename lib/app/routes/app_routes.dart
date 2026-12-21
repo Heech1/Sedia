@@ -12,6 +12,9 @@ abstract final class Routes {
   static const String scanner = '/scanner';
   static const String movementForm = '/movements/form';
   static const String categories = '/categories';
+  static const String reports = '/reports';
+  static const String restock = '/restock';
   static const String editProfile = '/profile/edit';
+  static const String notificationSettings = '/settings/notifications';
   static const String about = '/about';
 }

@@ -18,6 +18,11 @@ import '../modules/products/views/product_detail_view.dart';
 import '../modules/products/views/product_form_view.dart';
 import '../modules/profile/bindings/profile_bindings.dart';
 import '../modules/profile/views/edit_profile_view.dart';
+import '../modules/profile/views/notification_settings_view.dart';
+import '../modules/reports/bindings/reports_binding.dart';
+import '../modules/reports/views/reports_view.dart';
+import '../modules/restock/bindings/restock_binding.dart';
+import '../modules/restock/views/restock_view.dart';
 import '../modules/scanner/bindings/scanner_binding.dart';
 import '../modules/scanner/views/scanner_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
@@ -85,7 +90,14 @@ abstract final class AppPages {
       fullscreenDialog: true,
     ),
     GetPage(name: Routes.categories, page: () => const CategoriesView(), binding: CategoriesBinding()),
+    GetPage(name: Routes.reports, page: () => const ReportsView(), binding: ReportsBinding()),
+    GetPage(name: Routes.restock, page: () => const RestockView(), binding: RestockBinding()),
     GetPage(name: Routes.editProfile, page: () => const EditProfileView(), binding: EditProfileBinding()),
+    GetPage(
+      name: Routes.notificationSettings,
+      page: () => const NotificationSettingsView(),
+      binding: NotificationSettingsBinding(),
+    ),
     GetPage(name: Routes.about, page: () => const AboutView()),
   ];
 }

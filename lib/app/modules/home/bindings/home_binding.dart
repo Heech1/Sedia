@@ -12,10 +12,12 @@ class HomeBinding extends Bindings {
   @override
   void dependencies() {
     Get
-      ..lazyPut(HomeController.new)
-      ..lazyPut(() => DashboardController(Get.find()))
-      ..lazyPut(() => ProductListController(Get.find()))
+      ..lazyPut(() => HomeController(Get.find()))
+      ..lazyPut(
+        () => DashboardController(Get.find(), Get.find(), Get.find(), Get.find(), Get.find(), Get.find()),
+      )
+      ..lazyPut(() => ProductListController(Get.find(), Get.find()))
       ..lazyPut(() => MovementHistoryController(Get.find()))
-      ..lazyPut(() => ProfileController(Get.find()));
+      ..lazyPut(() => ProfileController(Get.find(), Get.find(), Get.find()));
   }
 }

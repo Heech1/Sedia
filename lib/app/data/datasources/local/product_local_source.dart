@@ -71,11 +71,44 @@ class ProductLocalSource extends SyncableLocalSource<Product> {
     return rows.isNotEmpty;
   }
 
+  /// Tandai barang sudah dinotifikasi. Kolom ini hanya ada di perangkat,
+  /// jadi tidak mengubah status sinkron dan tidak memicu notifikasi perubahan.
+  Future<void> setLowStockNotified(String id, {required bool value}) =>
+      db.update(table, {'low_stock_notified': value ? 1 : 0}, where: 'id = ?', whereArgs: [id]);
+
+  /// Reset penanda untuk barang yang stoknya sudah kembali aman.
+  Future<void> resetRecoveredAlerts() =>
+      db.update(table, {'low_stock_notified': 0}, where: 'low_stock_notified = 1 AND stock > min_stock');
+
+  /// Harga beli & jual terkini setiap barang (termasuk yang sudah dihapus),
+  /// dipakai sebagai cadangan untuk mutasi lama yang belum menyimpan harga.
+  Future<Map<String, ({int buy, int sell})>> priceMap() async {
+    final rows = await db.query(table, columns: ['id', 'buy_price', 'sell_price']);
+    return {
+      for (final row in rows)
+        row['id']! as String: (
+          buy: (row['buy_price']! as num).toInt(),
+          sell: (row['sell_price']! as num).toInt(),
+        ),
+    };
+  }
+
   /// Satuan yang sudah dipakai barang aktif (termasuk satuan buatan pengguna).
   Future<List<String>> usedUnits() async {
     final rows = await db.rawQuery(
       'SELECT DISTINCT unit FROM $table WHERE is_deleted = 0 ORDER BY unit COLLATE NOCASE',
     );
     return rows.map((row) => row['unit']! as String).toList();
+  }
+
+  /// Barang dengan stok ≤ minimum, yang habis paling atas.
+  Future<List<Product>> getNeedingRestock({int? limit}) async {
+    final rows = await db.query(
+      table,
+      where: 'is_deleted = 0 AND stock <= min_stock',
+      orderBy: 'stock ASC, name COLLATE NOCASE ASC',
+      limit: limit,
+    );
+    return rows.map(fromDb).toList();
   }
 }
